@@ -1,0 +1,714 @@
+{
+  "summary": {
+    "exportDate": "2026-02-07T19:04:08.515Z",
+    "totalTables": 15,
+    "successfulTables": 15,
+    "errors": [],
+    "recordCounts": {
+      "profiles": 9,
+      "user_roles": 8,
+      "schools": 1,
+      "navigation_menus": 1,
+      "navigation_items": 0,
+      "pages": 0,
+      "drivers": 1,
+      "buses": 2,
+      "trips": 2,
+      "trip_stops": 0,
+      "trip_route_points": 41,
+      "driver_biometrics": 0,
+      "face_verification_logs": 4,
+      "alerts": 0,
+      "notifications": 0
+    }
+  },
+  "data": {
+    "profiles": [
+      {
+        "id": "c9a2ab0a-fb00-4d66-b08a-d15f8d5eb645",
+        "full_name": "Ahmed Elhenawy",
+        "phone": null,
+        "avatar_url": null,
+        "created_at": "2026-01-06T16:28:08.608462+00:00",
+        "updated_at": "2026-01-06T16:28:08.608462+00:00"
+      },
+      {
+        "id": "a969a8ef-4aca-4123-a077-158e0d7e106b",
+        "full_name": "Ahmed Elhenawy",
+        "phone": null,
+        "avatar_url": null,
+        "created_at": "2026-01-06T18:48:18.065064+00:00",
+        "updated_at": "2026-01-06T18:48:18.065064+00:00"
+      },
+      {
+        "id": "ac98884a-8520-4795-a47a-efc678c0d147",
+        "full_name": "عبد الرحمن البكل",
+        "phone": null,
+        "avatar_url": null,
+        "created_at": "2026-01-09T20:05:40.910802+00:00",
+        "updated_at": "2026-01-09T20:05:40.910802+00:00"
+      },
+      {
+        "id": "6f43b09f-f56b-423f-80ba-af3a2e04c6a6",
+        "full_name": "Borsa Al Dammam Transportation Company",
+        "phone": null,
+        "avatar_url": null,
+        "created_at": "2026-01-10T17:22:15.857539+00:00",
+        "updated_at": "2026-01-10T17:22:15.857539+00:00"
+      },
+      {
+        "id": "29301623-6623-4ca6-a017-f762ae9774fe",
+        "full_name": "احمد السيد",
+        "phone": null,
+        "avatar_url": null,
+        "created_at": "2026-01-15T04:49:35.398947+00:00",
+        "updated_at": "2026-01-15T04:49:35.398947+00:00"
+      },
+      {
+        "id": "b565a02a-72c6-49e0-a7cd-4f6fc9acbf47",
+        "full_name": "Ahmed",
+        "phone": null,
+        "avatar_url": null,
+        "created_at": "2026-02-03T07:30:51.303601+00:00",
+        "updated_at": "2026-02-03T07:30:51.303601+00:00"
+      },
+      {
+        "id": "db497138-0a84-4879-8be7-ddb09e25d9b2",
+        "full_name": "Abdalrhman Mohammad",
+        "phone": null,
+        "avatar_url": null,
+        "created_at": "2026-02-03T11:41:48.087927+00:00",
+        "updated_at": "2026-02-03T11:41:48.087927+00:00"
+      },
+      {
+        "id": "71717dfb-6e15-42a1-8786-f312efb0a306",
+        "full_name": "احمد الواحد",
+        "phone": null,
+        "avatar_url": null,
+        "created_at": "2026-02-06T19:19:27.9589+00:00",
+        "updated_at": "2026-02-06T19:19:27.9589+00:00"
+      },
+      {
+        "id": "86a2d494-f708-4f1f-912e-e813ab0feb82",
+        "full_name": "أحمد عبدال",
+        "phone": null,
+        "avatar_url": null,
+        "created_at": "2026-02-06T20:20:19.49876+00:00",
+        "updated_at": "2026-02-06T20:20:19.49876+00:00"
+      }
+    ],
+    "user_roles": [
+      {
+        "id": "e84fe646-37b0-4f56-858a-34d5b4f7cedf",
+        "user_id": "c9a2ab0a-fb00-4d66-b08a-d15f8d5eb645",
+        "role": "admin"
+      },
+      {
+        "id": "feba0c90-d340-4f21-936e-64366264a574",
+        "user_id": "a969a8ef-4aca-4123-a077-158e0d7e106b",
+        "role": "driver"
+      },
+      {
+        "id": "a5c90c46-da05-46a0-aec2-6d6112f7bd1e",
+        "user_id": "6f43b09f-f56b-423f-80ba-af3a2e04c6a6",
+        "role": "admin"
+      },
+      {
+        "id": "5132d7ed-ee08-4ffd-9dd3-1af582779c6b",
+        "user_id": "29301623-6623-4ca6-a017-f762ae9774fe",
+        "role": "driver"
+      },
+      {
+        "id": "462b1342-cefb-43c0-b9b2-8bf53ce82292",
+        "user_id": "b565a02a-72c6-49e0-a7cd-4f6fc9acbf47",
+        "role": "driver"
+      },
+      {
+        "id": "d3d5789e-9049-482c-8c3f-e82382c2e530",
+        "user_id": "db497138-0a84-4879-8be7-ddb09e25d9b2",
+        "role": "driver"
+      },
+      {
+        "id": "857c83ec-26cf-42f8-8f46-88d7517a1d49",
+        "user_id": "71717dfb-6e15-42a1-8786-f312efb0a306",
+        "role": "driver"
+      },
+      {
+        "id": "3b999d3c-e4de-4255-8b63-d1022aa6dc27",
+        "user_id": "86a2d494-f708-4f1f-912e-e813ab0feb82",
+        "role": "driver"
+      }
+    ],
+    "schools": [
+      {
+        "id": "ece096dd-fdd1-4fc3-87ae-1b98c2568ec4",
+        "name": "مجمع شموع الامل للتربيه النهاريه",
+        "address": "الدمام ,حي النور",
+        "phone": null,
+        "email": null,
+        "manager_id": null,
+        "status": "pending",
+        "created_at": "2026-02-03T08:29:42.210528+00:00",
+        "updated_at": "2026-02-03T08:29:42.210528+00:00"
+      }
+    ],
+    "navigation_menus": [
+      {
+        "id": "445ad350-75b7-4c6b-b2ea-c8dbd1505183",
+        "name": "القائمة الرئيسية",
+        "location": "header",
+        "is_active": true,
+        "created_at": "2026-01-06T18:39:54.675427+00:00",
+        "updated_at": "2026-01-06T18:39:54.675427+00:00"
+      }
+    ],
+    "navigation_items": [],
+    "pages": [],
+    "drivers": [
+      {
+        "id": "097a6cba-f48c-4341-8974-1e6ffbf3fa05",
+        "user_id": "86a2d494-f708-4f1f-912e-e813ab0feb82",
+        "license_number": "56788999",
+        "license_expiry": null,
+        "phone": "0555168409",
+        "photo_url": "https://vlvjnoeojuihfrmmwjwh.supabase.co/storage/v1/object/public/driver-photos/86a2d494-f708-4f1f-912e-e813ab0feb82/1770409220685.jpg",
+        "bus_id": "8b8ae878-725c-4bfd-b97d-a852b639d0dc",
+        "school_id": null,
+        "status": "inactive",
+        "face_verified": true,
+        "last_verification": "2026-02-06T22:49:13.634+00:00",
+        "created_at": "2026-02-06T20:20:21.783064+00:00",
+        "updated_at": "2026-02-06T22:51:21.974237+00:00",
+        "biometric_registered": false,
+        "face_registered": true,
+        "approval_status": "pending"
+      }
+    ],
+    "buses": [
+      {
+        "id": "8b8ae878-725c-4bfd-b97d-a852b639d0dc",
+        "plate_number": "ABC-1234",
+        "model": "Toyota Coaster",
+        "capacity": 30,
+        "school_id": null,
+        "status": "inactive",
+        "current_lat": 26.4214088,
+        "current_lng": 50.0986452,
+        "created_at": "2026-01-07T18:11:43.772133+00:00",
+        "updated_at": "2026-02-06T22:51:21.801848+00:00",
+        "driver_id": "097a6cba-f48c-4341-8974-1e6ffbf3fa05",
+        "current_speed": 0
+      },
+      {
+        "id": "1d4dd37f-773a-4264-8d8e-3846ea7f6cde",
+        "plate_number": "Bvv 654",
+        "model": "Bmw",
+        "capacity": 30,
+        "school_id": null,
+        "status": "active",
+        "current_lat": 26.42401095,
+        "current_lng": 50.09654339,
+        "created_at": "2026-01-15T04:54:13.240219+00:00",
+        "updated_at": "2026-02-06T20:23:55.538415+00:00",
+        "driver_id": null,
+        "current_speed": 17
+      }
+    ],
+    "trips": [
+      {
+        "id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "bus_id": "8b8ae878-725c-4bfd-b97d-a852b639d0dc",
+        "driver_id": "097a6cba-f48c-4341-8974-1e6ffbf3fa05",
+        "school_id": null,
+        "trip_type": "morning",
+        "status": "completed",
+        "start_time": "2026-02-06T20:26:16.419+00:00",
+        "end_time": "2026-02-06T20:28:59.913+00:00",
+        "route_data": null,
+        "created_at": "2026-02-06T20:26:16.847265+00:00",
+        "updated_at": "2026-02-06T20:29:00.163754+00:00",
+        "total_distance_km": 2.52,
+        "avg_speed_kmh": 79.3,
+        "max_speed_kmh": 86.9,
+        "total_stops": 1,
+        "driver_photo_url": "https://vlvjnoeojuihfrmmwjwh.supabase.co/storage/v1/object/public/driver-photos/86a2d494-f708-4f1f-912e-e813ab0feb82/1770409220685.jpg"
+      },
+      {
+        "id": "1419b3a7-576c-4851-9572-7987547c0092",
+        "bus_id": "8b8ae878-725c-4bfd-b97d-a852b639d0dc",
+        "driver_id": "097a6cba-f48c-4341-8974-1e6ffbf3fa05",
+        "school_id": null,
+        "trip_type": "morning",
+        "status": "completed",
+        "start_time": "2026-02-06T22:49:14.917+00:00",
+        "end_time": "2026-02-06T22:51:21.412+00:00",
+        "route_data": null,
+        "created_at": "2026-02-06T22:49:15.142932+00:00",
+        "updated_at": "2026-02-06T22:51:21.62448+00:00",
+        "total_distance_km": 0.02,
+        "avg_speed_kmh": 0.1,
+        "max_speed_kmh": 0.2,
+        "total_stops": 0,
+        "driver_photo_url": "https://vlvjnoeojuihfrmmwjwh.supabase.co/storage/v1/object/public/driver-photos/86a2d494-f708-4f1f-912e-e813ab0feb82/1770409220685.jpg"
+      }
+    ],
+    "trip_stops": [],
+    "trip_route_points": [
+      {
+        "id": "0b5cd07a-c55f-434b-a95a-90f4d0c11597",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.377805,
+        "lng": 50.1963,
+        "speed": 23.399272918701172,
+        "heading": 151,
+        "recorded_at": "2026-02-06T20:26:27.94+00:00",
+        "created_at": "2026-02-06T20:26:28.231118+00:00"
+      },
+      {
+        "id": "1a6d6f9c-7eb7-463d-b1e9-c8eb9c720fee",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.377805,
+        "lng": 50.1963,
+        "speed": 23.399272918701172,
+        "heading": 151,
+        "recorded_at": "2026-02-06T20:26:27.942+00:00",
+        "created_at": "2026-02-06T20:26:28.251436+00:00"
+      },
+      {
+        "id": "ddb8cc6d-08e9-4202-9334-daf47d358ada",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3776033,
+        "lng": 50.1964267,
+        "speed": 23.69986915588379,
+        "heading": 150,
+        "recorded_at": "2026-02-06T20:26:28.126+00:00",
+        "created_at": "2026-02-06T20:26:28.473834+00:00"
+      },
+      {
+        "id": "3974372a-8622-480e-bcdb-2635fa6f46dc",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3773783,
+        "lng": 50.1965733,
+        "speed": 23.44559669494629,
+        "heading": 150,
+        "recorded_at": "2026-02-06T20:26:29.742+00:00",
+        "created_at": "2026-02-06T20:26:29.941056+00:00"
+      },
+      {
+        "id": "b0c3d233-b51a-4605-b7be-f5819c11a0c6",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3771933,
+        "lng": 50.1966933,
+        "speed": 23.291179656982422,
+        "heading": 149,
+        "recorded_at": "2026-02-06T20:26:30.328+00:00",
+        "created_at": "2026-02-06T20:26:30.657077+00:00"
+      },
+      {
+        "id": "4408a038-7838-4f83-a9d5-54e08c77e5d1",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3770117,
+        "lng": 50.1968133,
+        "speed": 23.279855728149414,
+        "heading": 149,
+        "recorded_at": "2026-02-06T20:26:31.299+00:00",
+        "created_at": "2026-02-06T20:26:31.701196+00:00"
+      },
+      {
+        "id": "c038032a-b3cf-44f4-bf78-cbad91b33333",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3768283,
+        "lng": 50.196935,
+        "speed": 23.350889205932617,
+        "heading": 148,
+        "recorded_at": "2026-02-06T20:26:32.37+00:00",
+        "created_at": "2026-02-06T20:26:32.564532+00:00"
+      },
+      {
+        "id": "a18285eb-a505-4e76-85b5-713b914100f2",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3766483,
+        "lng": 50.19706,
+        "speed": 23.457950592041016,
+        "heading": 148,
+        "recorded_at": "2026-02-06T20:26:33.262+00:00",
+        "created_at": "2026-02-06T20:26:33.430721+00:00"
+      },
+      {
+        "id": "ec768748-c811-4569-88b4-8efc01f0db7a",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3764717,
+        "lng": 50.197185,
+        "speed": 23.45177459716797,
+        "heading": 147,
+        "recorded_at": "2026-02-06T20:26:34.515+00:00",
+        "created_at": "2026-02-06T20:26:34.724778+00:00"
+      },
+      {
+        "id": "9e2fff31-0a9a-42c7-bc4a-b605b82779ed",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.376295,
+        "lng": 50.1973133,
+        "speed": 23.3544921875,
+        "heading": 146,
+        "recorded_at": "2026-02-06T20:26:35.359+00:00",
+        "created_at": "2026-02-06T20:26:35.634081+00:00"
+      },
+      {
+        "id": "ed7a4f70-a19d-46e2-a86c-8932d6fec1f1",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3761183,
+        "lng": 50.1974433,
+        "speed": 23.46103858947754,
+        "heading": 146,
+        "recorded_at": "2026-02-06T20:26:36.606+00:00",
+        "created_at": "2026-02-06T20:26:37.016286+00:00"
+      },
+      {
+        "id": "56b4c132-8822-4883-b862-f36541da0957",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.375945,
+        "lng": 50.1975767,
+        "speed": 23.4661865234375,
+        "heading": 145,
+        "recorded_at": "2026-02-06T20:26:37.472+00:00",
+        "created_at": "2026-02-06T20:26:38.245106+00:00"
+      },
+      {
+        "id": "a8803606-9672-45dc-81b4-65fb565874bf",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.37577,
+        "lng": 50.1977117,
+        "speed": 23.556262969970703,
+        "heading": 144,
+        "recorded_at": "2026-02-06T20:26:38.662+00:00",
+        "created_at": "2026-02-06T20:26:39.427173+00:00"
+      },
+      {
+        "id": "d86886c1-acd0-4267-88a2-d0c9bf1b2cbd",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.375685,
+        "lng": 50.19778,
+        "speed": 23.625234603881836,
+        "heading": 144,
+        "recorded_at": "2026-02-06T20:26:39.316+00:00",
+        "created_at": "2026-02-06T20:26:39.889547+00:00"
+      },
+      {
+        "id": "f4f4f617-e58e-47f0-a809-b9307406d0a2",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3755967,
+        "lng": 50.1978483,
+        "speed": 23.666927337646484,
+        "heading": 144,
+        "recorded_at": "2026-02-06T20:26:39.697+00:00",
+        "created_at": "2026-02-06T20:26:40.315045+00:00"
+      },
+      {
+        "id": "ec892326-00c1-43c8-aef3-f59db2c7d238",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.37551,
+        "lng": 50.1979183,
+        "speed": 23.828035354614258,
+        "heading": 144,
+        "recorded_at": "2026-02-06T20:26:40.234+00:00",
+        "created_at": "2026-02-06T20:26:40.945786+00:00"
+      },
+      {
+        "id": "7f121238-6ac2-49be-ae45-1d26c966068e",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3754233,
+        "lng": 50.1979883,
+        "speed": 23.795093536376953,
+        "heading": 144,
+        "recorded_at": "2026-02-06T20:26:40.626+00:00",
+        "created_at": "2026-02-06T20:26:41.509958+00:00"
+      },
+      {
+        "id": "dbd6e223-aaa6-4acb-9a6b-0e0113d0b474",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3752467,
+        "lng": 50.1981267,
+        "speed": 24.042675018310547,
+        "heading": 144,
+        "recorded_at": "2026-02-06T20:26:41.884+00:00",
+        "created_at": "2026-02-06T20:26:42.812539+00:00"
+      },
+      {
+        "id": "fd589158-95a2-4aa8-95ab-532f51c4f312",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.37507,
+        "lng": 50.1982683,
+        "speed": 23.890317916870117,
+        "heading": 144,
+        "recorded_at": "2026-02-06T20:26:43.066+00:00",
+        "created_at": "2026-02-06T20:26:43.804421+00:00"
+      },
+      {
+        "id": "b73c4d52-678f-4614-9e56-2aa9f82e54c8",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.374895,
+        "lng": 50.19841,
+        "speed": 24.1435604095459,
+        "heading": 143,
+        "recorded_at": "2026-02-06T20:26:43.871+00:00",
+        "created_at": "2026-02-06T20:26:44.047711+00:00"
+      },
+      {
+        "id": "3d82b07f-5bdc-4cc0-857d-80c9a08283f4",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3607133,
+        "lng": 50.2073583,
+        "speed": 20.7834529876709,
+        "heading": 163,
+        "recorded_at": "2026-02-06T20:28:18.738+00:00",
+        "created_at": "2026-02-06T20:28:18.969476+00:00"
+      },
+      {
+        "id": "b4105375-3c2a-42cb-b943-854adcdf2d55",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3607133,
+        "lng": 50.2073583,
+        "speed": 20.7834529876709,
+        "heading": 163,
+        "recorded_at": "2026-02-06T20:28:18.735+00:00",
+        "created_at": "2026-02-06T20:28:18.976724+00:00"
+      },
+      {
+        "id": "292e43bb-cdbe-44aa-90cf-d2bec5f99293",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3605283,
+        "lng": 50.2074167,
+        "speed": 20.542564392089844,
+        "heading": 162,
+        "recorded_at": "2026-02-06T20:28:19.715+00:00",
+        "created_at": "2026-02-06T20:28:19.938562+00:00"
+      },
+      {
+        "id": "cc6f87c2-f230-4b91-94b3-4ba181ba6c99",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3605283,
+        "lng": 50.2074167,
+        "speed": null,
+        "heading": null,
+        "recorded_at": "2026-02-06T20:28:20.316+00:00",
+        "created_at": "2026-02-06T20:28:20.459753+00:00"
+      },
+      {
+        "id": "bc8ce4d2-f614-473f-8196-3528fa373087",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3602433,
+        "lng": 50.207515,
+        "speed": 20.1915225982666,
+        "heading": 161,
+        "recorded_at": "2026-02-06T20:28:21.748+00:00",
+        "created_at": "2026-02-06T20:28:21.925594+00:00"
+      },
+      {
+        "id": "108c3db6-a443-45ea-b1ee-0077360e96ee",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3600733,
+        "lng": 50.2075783,
+        "speed": 19.69327163696289,
+        "heading": 161,
+        "recorded_at": "2026-02-06T20:28:22.359+00:00",
+        "created_at": "2026-02-06T20:28:22.506007+00:00"
+      },
+      {
+        "id": "92ff96e8-aaf1-474c-8032-ca607287ea18",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3599067,
+        "lng": 50.2076417,
+        "speed": 19.458044052124023,
+        "heading": 161,
+        "recorded_at": "2026-02-06T20:28:23.32+00:00",
+        "created_at": "2026-02-06T20:28:23.525895+00:00"
+      },
+      {
+        "id": "33d2d426-ef4a-417b-9fd5-780268150992",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.35974,
+        "lng": 50.207705,
+        "speed": 19.574886322021484,
+        "heading": 161,
+        "recorded_at": "2026-02-06T20:28:24.322+00:00",
+        "created_at": "2026-02-06T20:28:24.501459+00:00"
+      },
+      {
+        "id": "af75e43e-0a4b-476e-8459-d7b7a0459feb",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3595733,
+        "lng": 50.2077667,
+        "speed": 19.56716537475586,
+        "heading": 161,
+        "recorded_at": "2026-02-06T20:28:25.407+00:00",
+        "created_at": "2026-02-06T20:28:25.588053+00:00"
+      },
+      {
+        "id": "abd68e85-a499-4b82-96ba-d05ee4c33a5b",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3594083,
+        "lng": 50.2078283,
+        "speed": 19.28767204284668,
+        "heading": 161,
+        "recorded_at": "2026-02-06T20:28:26.334+00:00",
+        "created_at": "2026-02-06T20:28:26.502449+00:00"
+      },
+      {
+        "id": "c73498f9-5eca-4d94-9593-646ef04cb8cd",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.359245,
+        "lng": 50.2078883,
+        "speed": 18.90523338317871,
+        "heading": 162,
+        "recorded_at": "2026-02-06T20:28:27.299+00:00",
+        "created_at": "2026-02-06T20:28:27.507724+00:00"
+      },
+      {
+        "id": "2361b603-2255-4b7f-bb21-d8909c5f5421",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.359085,
+        "lng": 50.207945,
+        "speed": 18.428085327148438,
+        "heading": 162,
+        "recorded_at": "2026-02-06T20:28:28.796+00:00",
+        "created_at": "2026-02-06T20:28:28.985622+00:00"
+      },
+      {
+        "id": "ebae8a23-9a25-41d7-8f65-dcd7867e5231",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3602367,
+        "lng": 50.2076467,
+        "speed": 17.08774757385254,
+        "heading": 342,
+        "recorded_at": "2026-02-06T20:28:59.388+00:00",
+        "created_at": "2026-02-06T20:28:59.558733+00:00"
+      },
+      {
+        "id": "a6926356-dbd2-400f-9791-42d71948b691",
+        "trip_id": "330aab1a-3b79-46d5-bb4d-d99df4cf41b0",
+        "lat": 26.3603967,
+        "lng": 50.2076,
+        "speed": 16.959583282470703,
+        "heading": 342,
+        "recorded_at": "2026-02-06T20:29:00.676+00:00",
+        "created_at": "2026-02-06T20:29:00.849294+00:00"
+      },
+      {
+        "id": "b7a6462f-538e-4ce1-8b05-20e9a4e40bf5",
+        "trip_id": "1419b3a7-576c-4851-9572-7987547c0092",
+        "lat": 26.4214185,
+        "lng": 50.0984235,
+        "speed": null,
+        "heading": null,
+        "recorded_at": "2026-02-06T22:49:15.761+00:00",
+        "created_at": "2026-02-06T22:49:15.963505+00:00"
+      },
+      {
+        "id": "6fa17dcd-aa85-46f7-91bf-6c062e188f94",
+        "trip_id": "1419b3a7-576c-4851-9572-7987547c0092",
+        "lat": 26.4214185,
+        "lng": 50.0984235,
+        "speed": null,
+        "heading": null,
+        "recorded_at": "2026-02-06T22:49:15.762+00:00",
+        "created_at": "2026-02-06T22:49:15.96669+00:00"
+      },
+      {
+        "id": "e07e3ac9-abbb-4bc4-943f-a50a63c9fb86",
+        "trip_id": "1419b3a7-576c-4851-9572-7987547c0092",
+        "lat": 26.4214203,
+        "lng": 50.0984276,
+        "speed": 0.05097431316971779,
+        "heading": null,
+        "recorded_at": "2026-02-06T22:49:28.104+00:00",
+        "created_at": "2026-02-06T22:49:28.259219+00:00"
+      },
+      {
+        "id": "5a38e673-5943-4e34-a0ed-769a2e9dab95",
+        "trip_id": "1419b3a7-576c-4851-9572-7987547c0092",
+        "lat": 26.4214203,
+        "lng": 50.0984276,
+        "speed": 0.05097431316971779,
+        "heading": null,
+        "recorded_at": "2026-02-06T22:49:28.115+00:00",
+        "created_at": "2026-02-06T22:49:28.270239+00:00"
+      },
+      {
+        "id": "3c3094a0-597d-40e7-88ff-e48a67f9b96f",
+        "trip_id": "1419b3a7-576c-4851-9572-7987547c0092",
+        "lat": 26.4214205,
+        "lng": 50.0984274,
+        "speed": 0.006197093054652214,
+        "heading": null,
+        "recorded_at": "2026-02-06T22:49:40.139+00:00",
+        "created_at": "2026-02-06T22:49:40.294807+00:00"
+      },
+      {
+        "id": "b3e8fb81-3ff8-431a-be14-231f2c17f507",
+        "trip_id": "1419b3a7-576c-4851-9572-7987547c0092",
+        "lat": 26.4214088,
+        "lng": 50.0986452,
+        "speed": null,
+        "heading": null,
+        "recorded_at": "2026-02-06T22:51:18.243+00:00",
+        "created_at": "2026-02-06T22:51:18.397387+00:00"
+      },
+      {
+        "id": "55330d5f-ac8b-458f-b357-9119a9bc4a7d",
+        "trip_id": "1419b3a7-576c-4851-9572-7987547c0092",
+        "lat": 26.4214088,
+        "lng": 50.0986452,
+        "speed": null,
+        "heading": null,
+        "recorded_at": "2026-02-06T22:51:18.258+00:00",
+        "created_at": "2026-02-06T22:51:18.402932+00:00"
+      }
+    ],
+    "driver_biometrics": [],
+    "face_verification_logs": [
+      {
+        "id": "3a364cae-b0d8-4cad-bdd3-32089a425120",
+        "driver_id": "097a6cba-f48c-4341-8974-1e6ffbf3fa05",
+        "verified_at": "2026-02-06T20:22:24.279108+00:00",
+        "success": true,
+        "confidence": 95,
+        "reason": "The facial features, including the beard, nose, and eye shape, are consistent across both images, despite minor differences in lighting and image quality.",
+        "ip_address": "5.244.236.127",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36"
+      },
+      {
+        "id": "52bfea07-9226-4bd3-903a-6ed34e306fbf",
+        "driver_id": "097a6cba-f48c-4341-8974-1e6ffbf3fa05",
+        "verified_at": "2026-02-06T20:25:29.025615+00:00",
+        "success": true,
+        "confidence": 85,
+        "reason": "Despite the blurriness and obstruction in the second image, the visible facial features such as the beard, nose shape, and eye area are consistent between both photos, indicating it is the same person.",
+        "ip_address": "5.244.236.127",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36"
+      },
+      {
+        "id": "a1429992-e4f3-449e-abba-f0ce829ef347",
+        "driver_id": "097a6cba-f48c-4341-8974-1e6ffbf3fa05",
+        "verified_at": "2026-02-06T20:26:09.190286+00:00",
+        "success": true,
+        "confidence": 95,
+        "reason": "The facial features, including the beard, nose, and eye shape, are consistent across both images despite the difference in expression and lighting.",
+        "ip_address": "5.244.236.127",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36"
+      },
+      {
+        "id": "2d4e04b5-ae0c-46d3-a7d6-23a7f0407ac4",
+        "driver_id": "097a6cba-f48c-4341-8974-1e6ffbf3fa05",
+        "verified_at": "2026-02-06T22:49:11.646652+00:00",
+        "success": true,
+        "confidence": 90,
+        "reason": "The facial features, including the beard, nose, and eye shape, are consistent across both images, despite differences in lighting and background.",
+        "ip_address": "5.244.236.127",
+        "user_agent": "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Mobile Safari/537.36"
+      }
+    ],
+    "alerts": [],
+    "notifications": []
+  }
+}

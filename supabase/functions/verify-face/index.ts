@@ -21,9 +21,10 @@ serve(async (req) => {
       );
     }
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) {
-      throw new Error("LOVABLE_API_KEY is not configured");
+    // استخدام GEMINI_API_KEY بدلاً من LOVABLE_API_KEY
+    const GEMINI_API_KEY = Deno.env.get("GEMINI_API_KEY");
+    if (!GEMINI_API_KEY) {
+      throw new Error("GEMINI_API_KEY is not configured");
     }
 
     // Initialize Supabase client for logging
@@ -36,19 +37,40 @@ serve(async (req) => {
     const forwardedFor = req.headers.get("x-forwarded-for");
     const ipAddress = forwardedFor ? forwardedFor.split(",")[0].trim() : null;
 
-    // Use Gemini Pro for face comparison with vision capabilities
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
-        messages: [
-          {
-            role: "system",
-            content: `You are a face verification system. Your job is to compare two photos and determine if they show the SAME person.
+    // تحميل الصورة المسجلة وتحويلها لـ base64
+    let registeredImageBase64;
+    try {
+      const imageResponse = await fetch(registeredPhotoUrl);
+      if (!imageResponse.ok) {
+        throw new Error(`Failed to fetch registered photo: ${imageResponse.status}`);
+      }
+      const imageBlob = await imageResponse.arrayBuffer();
+      const base64String = btoa(String.fromCharCode(...new Uint8Array(imageBlob)));
+      registeredImageBase64 = base64String;
+    } catch (err) {
+      console.error('Error fetching registered photo:', err);
+      throw new Error('Could not fetch registered photo');
+    }
+
+    // استخراج base64 من الصورة الملتقطة (إزالة data:image/...;base64,)
+    const capturedImageBase64 = capturedPhotoBase64.includes('base64,') 
+      ? capturedPhotoBase64.split('base64,')[1]
+      : capturedPhotoBase64;
+
+    // استخدام Gemini API مباشرة
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [
+                {
+                  text: `You are a face verification system. Compare these two photos and determine if they show the SAME person.
 
 IMPORTANT RULES:
 1. Focus on facial features: face shape, eyes, nose, mouth, eyebrows
@@ -61,46 +83,36 @@ Response format (JSON only):
   "match": true/false,
   "confidence": 0-100,
   "reason": "brief explanation"
-}`
-          },
-          {
-            role: "user",
-            content: [
-              {
-                type: "text",
-                text: "Compare these two face photos and determine if they are the SAME PERSON. The first image is the registered photo, the second is the live capture."
-              },
-              {
-                type: "image_url",
-                image_url: { url: registeredPhotoUrl }
-              },
-              {
-                type: "image_url",
-                image_url: { url: capturedPhotoBase64 }
-              }
-            ]
+}
+
+The first image is the registered photo, the second is the live capture.`
+                },
+                {
+                  inline_data: {
+                    mime_type: "image/jpeg",
+                    data: registeredImageBase64
+                  }
+                },
+                {
+                  inline_data: {
+                    mime_type: "image/jpeg",
+                    data: capturedImageBase64
+                  }
+                }
+              ]
+            }
+          ],
+          generationConfig: {
+            temperature: 0.1,
+            maxOutputTokens: 500,
           }
-        ],
-        max_tokens: 500,
-        temperature: 0.1
-      }),
-    });
+        }),
+      }
+    );
 
     if (!response.ok) {
-      if (response.status === 429) {
-        return new Response(
-          JSON.stringify({ error: "Rate limit exceeded, please try again later" }),
-          { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-        );
-      }
-      if (response.status === 402) {
-        return new Response(
-          JSON.stringify({ error: "Payment required, please add credits" }),
-          { status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-        );
-      }
       const errorText = await response.text();
-      console.error("AI gateway error:", response.status, errorText);
+      console.error("Gemini API error:", response.status, errorText);
       return new Response(
         JSON.stringify({ error: "Face verification service error" }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -108,12 +120,11 @@ Response format (JSON only):
     }
 
     const data = await response.json();
-    const content = data.choices?.[0]?.message?.content || "";
+    const content = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
 
     // Parse the JSON response from AI
     let result;
     try {
-      // Try to extract JSON from the response
       const jsonMatch = content.match(/\{[\s\S]*\}/);
       if (jsonMatch) {
         result = JSON.parse(jsonMatch[0]);
@@ -122,7 +133,6 @@ Response format (JSON only):
       }
     } catch (parseError) {
       console.error("Failed to parse AI response:", content);
-      // Default to a cautious response
       result = {
         match: false,
         confidence: 0,
@@ -137,7 +147,6 @@ Response format (JSON only):
     // Log the verification attempt and notify school managers if driverId is provided
     if (driverId) {
       try {
-        // Log the verification
         await supabase.from("face_verification_logs").insert({
           driver_id: driverId,
           success: isMatch,
@@ -146,9 +155,7 @@ Response format (JSON only):
           ip_address: ipAddress,
           user_agent: userAgent,
         });
-        console.log("Verification logged for driver:", driverId);
 
-        // Get driver info and school manager
         const { data: driver } = await supabase
           .from("drivers")
           .select("school_id, user_id")
@@ -156,7 +163,6 @@ Response format (JSON only):
           .single();
 
         if (driver?.school_id) {
-          // Get driver name
           let driverName = "سائق";
           if (driver.user_id) {
             const { data: profile } = await supabase
@@ -167,7 +173,6 @@ Response format (JSON only):
             driverName = profile?.full_name || "سائق";
           }
 
-          // Get school manager
           const { data: school } = await supabase
             .from("schools")
             .select("manager_id, name")
@@ -175,7 +180,6 @@ Response format (JSON only):
             .single();
 
           if (school?.manager_id) {
-            // Create notification for school manager
             const notification = {
               user_id: school.manager_id,
               title: isMatch ? "✅ تحقق ناجح من السائق" : "❌ فشل تحقق السائق",
@@ -193,12 +197,10 @@ Response format (JSON only):
             };
 
             await supabase.from("notifications").insert(notification);
-            console.log("Notification sent to school manager:", school.manager_id);
           }
         }
       } catch (logError) {
         console.error("Failed to log verification or notify:", logError);
-        // Don't fail the request if logging/notification fails
       }
     }
 
