@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand Colors - Burgundy/Dark Red Theme */
+    --background: 30 20% 98%;
+    --foreground: 0 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 25% 15%;
+
+    /* Primary - Deep Burgundy */
+    --primary: 0 45% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Light Beige/Cream */
+    --secondary: 30 30% 95%;
+    --secondary-foreground: 0 25% 15%;
+
+    /* Muted - Soft Gray */
+    --muted: 30 15% 92%;
+    --muted-foreground: 0 10% 45%;
+
+    /* Accent - Warm Gold */
+    --accent: 35 70% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Success */
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Warning */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 25% 15%;
+
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 0 45% 35%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar - Elegant Dark */
+    --sidebar-background: 0 35% 20%;
+    --sidebar-foreground: 30 20% 95%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 0 35% 20%;
+    --sidebar-accent: 0 30% 28%;
+    --sidebar-accent-foreground: 30 20% 95%;
+    --sidebar-border: 0 25% 30%;
+    --sidebar-ring: 0 45% 45%;
+
+    /* Custom Effects */
+    --gradient-primary: linear-gradient(135deg, hsl(0 45% 35%), hsl(0 40% 45%));
+    --gradient-hero: linear-gradient(180deg, hsl(0 35% 22%), hsl(0 45% 35%));
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%), hsl(30 30% 98%));
+    --shadow-soft: 0 4px 20px -4px hsl(0 25% 15% / 0.08);
+    --shadow-glow: 0 0 30px hsl(0 45% 35% / 0.15);
+    --shadow-card: 0 2px 12px -2px hsl(0 25% 15% / 0.06);
+  }
+
+  .dark {
+    --background: 0 25% 8%;
+    --foreground: 30 20% 95%;
+
+    --card: 0 20% 12%;
+    --card-foreground: 30 20% 95%;
+
+    --popover: 0 20% 12%;
+    --popover-foreground: 30 20% 95%;
+
+    --primary: 0 50% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 15% 18%;
+    --secondary-foreground: 30 20% 95%;
+
+    --muted: 0 15% 20%;
+    --muted-foreground: 30 10% 60%;
+
+    --accent: 35 70% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 15% 22%;
+    --input: 0 15% 22%;
+    --ring: 0 50% 55%;
+
+    --sidebar-background: 0 25% 6%;
+    --sidebar-foreground: 30 20% 95%;
+    --sidebar-primary: 0 50% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 20% 15%;
+    --sidebar-accent-foreground: 30 20% 95%;
+    --sidebar-border: 0 15% 18%;
+    --sidebar-ring: 0 50% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    direction: rtl;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-arabic antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Safe area for mobile devices */
+  .safe-area-inset {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-area-inset-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Disable text selection on buttons */
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .stat-card {
+    @apply relative overflow-hidden rounded-xl bg-card p-6 shadow-card transition-all duration-300 hover:shadow-glow hover:-translate-y-1;
+  }
+
+  .stat-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 transition-opacity duration-300;
+  }
+
+  .stat-card:hover::before {
+    @apply opacity-100;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-sidebar-foreground/80 transition-all duration-200 hover:bg-sidebar-accent hover:text-sidebar-foreground;
+  }
+
+  .sidebar-item.active {
+    @apply bg-sidebar-accent text-sidebar-foreground font-medium;
+  }
+
+  .badge-status {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply bg-success/10 text-success;
+  }
+
+  .badge-warning {
+    @apply bg-warning/10 text-warning;
+  }
+
+  .badge-danger {
+    @apply bg-destructive/10 text-destructive;
+  }
+
+  .glass-effect {
+    @apply bg-card/80 backdrop-blur-lg border border-border/50;
+  }
+
+  .animate-counter {
+    animation: countUp 2s ease-out forwards;
+  }
+
+  .pulse-dot {
+    @apply relative;
+  }
+
+  .pulse-dot::after {
+    content: '';
+    @apply absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-success rounded-full;
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .map-container {
+    @apply relative rounded-xl overflow-hidden bg-muted;
+    background-image: 
+      linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px),
+      linear-gradient(hsl(var(--border)) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+@layer utilities {
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes countUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out forwards;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
