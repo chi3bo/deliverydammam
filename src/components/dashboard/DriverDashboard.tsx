@@ -41,6 +41,7 @@ interface TripInfo {
 
 export const DriverDashboard = () => {
   const [verificationStatus, setVerificationStatus] = useState<'pending' | 'verifying' | 'success' | 'failed'>('pending');
+  const [endVerificationStatus, setEndVerificationStatus] = useState<'idle' | 'verifying' | 'failed'>('idle');
   const [tripStatus, setTripStatus] = useState<'not_started' | 'in_progress' | 'paused' | 'completed'>('not_started');
   const [currentStopIndex, setCurrentStopIndex] = useState(0);
   const [gpsActive, setGpsActive] = useState(false);
@@ -54,6 +55,7 @@ export const DriverDashboard = () => {
   const [showFaceRegistration, setShowFaceRegistration] = useState(false);
   const [registeredPhotoUrl, setRegisteredPhotoUrl] = useState<string | null>(null);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [pendingEndTrip, setPendingEndTrip] = useState(false);
   const watchIdRef = useRef<number | null>(null);
   
   const [driverInfo, setDriverInfo] = useState<DriverInfo>({
@@ -306,6 +308,77 @@ export const DriverDashboard = () => {
     }
   };
 
+  const handleBiometricVerificationForEnd = async () => {
+    if (!driverId) return false;
+
+    setEndVerificationStatus('verifying');
+
+    try {
+      if (!biometricRegistered) {
+        const success = await registerBiometric(userId!, driverId);
+        if (success) {
+          setBiometricRegistered(true);
+          setEndVerificationStatus('idle');
+          toast({
+            title: "تم التسجيل بنجاح",
+            description: "تم تسجيل البصمة البيومترية",
+          });
+          return true;
+        }
+        setEndVerificationStatus('failed');
+        return false;
+      }
+
+      const success = await authenticateBiometric(driverId);
+      if (success) {
+        setEndVerificationStatus('idle');
+        toast({
+          title: "تم التحقق بنجاح",
+          description: "جاري إنهاء الرحلة...",
+        });
+        return true;
+      }
+
+      setEndVerificationStatus('failed');
+      return false;
+    } catch (e) {
+      setEndVerificationStatus('failed');
+      return false;
+    }
+  };
+
+  const handleRequestEndTrip = async () => {
+    if (!currentTripId) return;
+
+    // Always require verification before ending the trip
+    if (isSupported) {
+      const ok = await handleBiometricVerificationForEnd();
+      if (ok) {
+        await handleEndTrip();
+      } else {
+        toast({
+          title: "فشل التحقق",
+          description: "لم يتم إنهاء الرحلة",
+          variant: "destructive",
+        });
+      }
+      return;
+    }
+
+    if (!registeredPhotoUrl) {
+      toast({
+        title: "يتطلب تسجيل الوجه",
+        description: "يرجى تسجيل صورة الوجه أولاً ثم المحاولة مرة أخرى",
+        variant: "destructive",
+      });
+      setShowFaceRegistration(true);
+      return;
+    }
+
+    setPendingEndTrip(true);
+    setShowFaceVerification(true);
+  };
+
   const handleFaceVerificationSuccess = async () => {
     setShowFaceVerification(false);
     setVerificationStatus('success');
@@ -320,10 +393,16 @@ export const DriverDashboard = () => {
         })
         .eq('id', driverId);
     }
+
+    if (pendingEndTrip) {
+      setPendingEndTrip(false);
+      await handleEndTrip();
+    }
   };
 
   const handleFaceVerificationCancel = () => {
     setShowFaceVerification(false);
+    setPendingEndTrip(false);
   };
 
   const handleFaceRegistrationCapture = async (blob: Blob, previewUrl: string) => {
@@ -906,8 +985,9 @@ export const DriverDashboard = () => {
                 <div className="grid grid-cols-2 gap-3">
                   <Button 
                     size="lg" 
-                    onClick={handleEndTrip}
+                    onClick={handleRequestEndTrip}
                     className="gap-2 h-12 rounded-xl bg-success hover:bg-success/90"
+                    disabled={endVerificationStatus === 'verifying'}
                   >
                     <CheckCircle className="w-5 h-5" />
                     إنهاء الرحلة
