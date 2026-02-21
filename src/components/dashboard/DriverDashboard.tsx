@@ -77,6 +77,30 @@ export const DriverDashboard = () => {
 
   const { isSupported, isLoading, registerBiometric, authenticateBiometric } = useBiometricAuth();
 
+  // Check GPS permission
+  const checkGpsPermission = async (): Promise<boolean> => {
+    console.log('🔍 GPS: Checking permission...');
+    return new Promise((resolve) => {
+      if (!navigator.geolocation) {
+        console.log('🚫 GPS: Not supported');
+        resolve(false);
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        () => {
+          console.log('✅ GPS: Permission granted');
+          resolve(true);
+        },
+        (error) => {
+          console.log('🚫 GPS: Permission denied or error:', error.message);
+          resolve(false);
+        },
+        { timeout: 10000 }
+      );
+    });
+  };
+
   // Get driver info on mount
   useEffect(() => {
     const fetchDriverInfo = async () => {
@@ -485,6 +509,21 @@ export const DriverDashboard = () => {
       return;
     }
 
+    // Check GPS permission first
+    console.log('🚀 handleStartTrip: Checking GPS permission...');
+    const gpsAllowed = await checkGpsPermission();
+    
+    if (!gpsAllowed) {
+      console.log('🚫 handleStartTrip: GPS not allowed, showing message');
+      toast({
+        title: "يجب السماح بالوصول للموقع",
+        description: "يرجى السماح بالوصول للموقع ثم المحاولة مرة أخرى",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    console.log('✅ handleStartTrip: GPS allowed, starting trip...');
     try {
       // Create new trip in database with driver photo
       const { data: trip, error } = await supabase
@@ -516,7 +555,7 @@ export const DriverDashboard = () => {
         description: "حظاً موفقاً! يتم الآن تسجيل خط السير",
       });
     } catch (error: any) {
-      console.error('Error starting trip:', error);
+      console.error('❌ Error starting trip:', error);
       toast({
         title: "خطأ",
         description: "حدث خطأ أثناء بدء الرحلة",
